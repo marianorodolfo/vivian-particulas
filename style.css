@@ -1537,3 +1537,10 @@ footer {
         display: none;
     }
 }
+
+@media (max-width: 760px) {
+    #titulo-vivian {
+        font-size: clamp(1.25rem, 5.2vw, 1.9rem);
+        white-space: nowrap;
+    }
+}
