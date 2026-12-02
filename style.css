@@ -1,0 +1,1375 @@
+:root {
+  color-scheme: light;
+  --white: #fff;
+  --cream: #fff9f3;
+  --beige: #f5e8db;
+  --sakura: #fce6e9;
+  --red: #a71e2a;
+  --red-dark: #7e1521;
+  --ink: #271d22;
+  --muted: #625158;
+  --border: #ebd8d6;
+  --blue: #204e76;
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 1rem/1.65 system-ui, sans-serif;
+}
+
+a { color: inherit; }
+button { font: inherit; }
+img { display: block; }
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.narrow { max-width: 760px; }
+.section { padding-block: clamp(3rem, 7vw, 6rem); }
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  left: 1rem;
+  top: 1rem;
+  padding: .6rem 1rem;
+  background: var(--white);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: none; }
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner,
+.footer-inner {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  padding-block: .8rem;
+}
+
+.brand {
+  font: 700 1.45rem/1.2 Georgia, serif;
+  text-decoration: none;
+}
+
+.brand span { color: var(--red); }
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.35rem;
+}
+
+nav a {
+  font-size: .9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+nav a:hover, .footer-inner a:hover { color: var(--red); }
+
+.nav-buy {
+  color: var(--red);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .4rem .9rem;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--cream) 40%, var(--sakura));
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 4rem);
+}
+
+.eyebrow {
+  margin: 0 0 .65rem;
+  color: var(--red);
+  font-size: .79rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+h1 span { display: block; color: var(--red); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.35rem); }
+h3 { margin: 0 0 .85rem; font-size: 1.28rem; }
+
+.hero-copy, .section-intro > p:last-child {
+  max-width: 55ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .9rem 1.3rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .8rem 1.35rem;
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 750;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--red-dark); }
+.text-link { text-underline-offset: .22em; font-weight: 650; }
+.purchase-note { color: var(--muted); font-size: .9rem; }
+.purchase-note strong { color: var(--ink); }
+
+.hero-art {
+  margin: 0;
+  padding: .55rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 42px #651b2520;
+}
+
+/* Janelas de recorte feitas para a quarta referência, de 1024 × 1536. */
+.cover-crop, .portrait-crop {
+  position: relative;
+  overflow: hidden;
+  background: var(--sakura);
+}
+
+.cover-crop {
+  aspect-ratio: 509 / 338;
+  border-radius: 15px;
+}
+
+.cover-crop img, .portrait-crop img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+.cover-crop img {
+  width: 201.18%;
+  left: -99.80%;
+  top: -1.78%;
+}
+
+.section-intro { margin-bottom: 1.75rem; }
+
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.lesson {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.phrase {
+  margin-bottom: .65rem;
+  padding: .8rem 1rem;
+  background: var(--cream);
+  border-radius: 14px;
+}
+
+.phrase p { margin: 0; }
+
+.japanese {
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  font-size: clamp(1.2rem, 3.1vw, 1.8rem);
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+rt { font-size: .46em; }
+.romaji { font-style: italic; color: var(--muted); }
+
+mark {
+  border-radius: .2em;
+  padding-inline: .08em;
+  color: inherit;
+}
+
+.particle-a { background: #e2edf8; color: var(--blue); }
+.particle-b { background: var(--sakura); color: var(--red); }
+.ink-a { color: var(--blue); }
+.ink-b { color: var(--red); }
+dl { margin-bottom: 0; }
+dt { font-weight: 750; }
+dd { margin: .15rem 0 .8rem; }
+dd:last-child { margin-bottom: 0; }
+
+.contents-section { background: var(--beige); }
+.contents-section p { max-width: 66ch; margin-bottom: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  padding: 1rem;
+  background: var(--white);
+  border-radius: 14px;
+}
+
+.stats strong {
+  display: block;
+  color: var(--red);
+  font: 700 2.5rem/1.1 Georgia, serif;
+  margin-bottom: .25rem;
+}
+
+.author {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 600px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 5vw, 4rem);
+}
+
+.author p:last-child { margin-bottom: 0; }
+
+.portrait-crop {
+  width: min(100%, 220px);
+  aspect-ratio: 180 / 158;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.portrait-crop img {
+  width: 568.89%;
+  left: -64.44%;
+  top: -640.51%;
+}
+
+.faq-section { background: var(--sakura); }
+.faq-section h2 { margin-bottom: 1.5rem; }
+
+details {
+  margin-bottom: .65rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+summary {
+  padding: .9rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+summary::marker { color: var(--red); }
+details p { margin: 0; padding: 0 1rem 1rem; }
+
+.offer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--red-dark);
+  color: var(--white);
+  border-radius: var(--radius);
+}
+
+.offer p { margin-bottom: 0; }
+.offer-purchase { text-align: center; }
+.price { margin-top: 0; font: 700 2.85rem/1 Georgia, serif; }
+.offer-note { margin-top: .35rem; font-size: .9rem; }
+
+.button-light {
+  margin-top: 1rem;
+  background: var(--white);
+  color: var(--red-dark);
+}
+
+.button-light:hover { background: var(--sakura); }
+.button-light:focus-visible { outline-color: var(--white); }
+
+.checkout-status {
+  max-width: 24ch;
+  margin: .7rem auto 0;
+  font-size: .9rem;
+}
+
+.checkout-status:empty { display: none; }
+
+footer {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner a { text-underline-offset: .2em; }
+
+@media (max-width: 760px) {
+  .hero-grid, .lesson-grid, .offer { grid-template-columns: 1fr; }
+  .hero-art { width: min(100%, 520px); margin-inline: auto; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-purchase { text-align: left; }
+  .checkout-status { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .author { grid-template-columns: 1fr; }
+  .portrait-crop { width: 160px; }
+  nav { gap: .5rem .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Capa do e-book */
+.hero-art {
+  width: min(100%, 390px);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.hero-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+}
+
+/* Faixa com a paisagem do Japão */
+.japan-landscape {
+  margin: 0;
+  background: var(--sakura);
+}
+
+.japan-landscape img {
+  width: 100%;
+  height: clamp(200px, 30vw, 390px);
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Retrato da Vivian */
+.author-photo {
+  width: min(100%, 220px);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+@media (max-width: 480px) {
+  .hero-art {
+    width: min(100%, 310px);
+  }
+
+  .author-photo {
+    width: 160px;
+  }
+}
+
+/* Topo com a paisagem atrás do e-book */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 36%;
+  background:
+    linear-gradient(to top, var(--cream), transparent 25%),
+    linear-gradient(to right, var(--cream), transparent 52%),
+    url("imagens/paisagem-japao.png") right center / cover no-repeat;
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+}
+
+.hero-art {
+  width: min(100%, 470px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(12px 16px 14px rgb(52 25 32 / 30%));
+}
+
+.hero-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  /* Contorno do livro no mockup original */
+  clip-path: polygon(
+    17.6% 15.7%,
+    80% 12.7%,
+    82.4% 14%,
+    82.2% 88%,
+    80% 89.4%,
+    17.1% 86.4%
+  );
+}
+
+@media (max-width: 760px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .hero::before {
+    content: none;
+  }
+
+  .hero-art {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    filter: none;
+  }
+
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -1.25rem;
+    background:
+      linear-gradient(to bottom, var(--cream), transparent 25%),
+      linear-gradient(to top, var(--cream), transparent 22%),
+      url("imagens/paisagem-japao.png") right center / cover no-repeat;
+  }
+
+  .hero-art img {
+    width: min(84%, 340px);
+  }
+}
+
+/* Aproxima o conteúdo do cabeçalho */
+.hero {
+  padding-block: clamp(16px, 2.5vw, 36px) clamp(24px, 3.5vw, 48px);
+}
+
+/* Compensa a margem vazia acima do livro no mockup */
+.hero-art {
+  margin-block-start: -24px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-block: 20px 24px;
+  }
+
+  .hero-grid {
+    gap: 0;
+  }
+
+  .hero-art {
+    margin-block-start: -12px;
+  }
+}
+
+/* Alinha o texto ao topo da primeira seção */
+.hero-grid > div:first-child {
+  align-self: start;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 8px;
+  }
+}
+
+/* Centraliza a capa na área da paisagem */
+.hero-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin-inline: auto;
+  filter: none;
+}
+
+/* Inclina apenas o livro e cria profundidade */
+.ebook-mockup {
+  position: relative;
+  width: min(100%, 470px);
+  transform: rotate(-4deg);
+  filter: drop-shadow(8px 14px 12px rgb(46 26 29 / 30%));
+}
+
+/* Borda marfim que acompanha o contorno do livro */
+.ebook-mockup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff6e9;
+  clip-path: polygon(
+    17.15% 15.35%,
+    80.1% 12.35%,
+    82.85% 13.75%,
+    82.65% 88.25%,
+    80.1% 89.75%,
+    16.65% 86.7%
+  );
+}
+
+.hero-art .ebook-mockup img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(
+    17.6% 15.7%,
+    80% 12.7%,
+    82.4% 14%,
+    82.2% 88%,
+    80% 89.4%,
+    17.1% 86.4%
+  );
+}
+
+@media (max-width: 760px) {
+  .ebook-mockup {
+    width: min(84%, 340px);
+    transform: rotate(-3deg);
+  }
+}
+
+.ebook-mockup {
+  width: min(100%, 440px);
+  transform: translateX(-32px) rotate(4deg);
+}
+
+@media (max-width: 760px) {
+  .ebook-mockup {
+    width: min(80%, 320px);
+    transform: translateX(-12px) rotate(3deg);
+  }
+}
+
+.header-nav {
+  gap: .5rem;
+}
+
+.header-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: .25rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--red-dark);
+  font-size: .8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.header-nav a:hover,
+.header-nav a:focus-visible {
+  background: var(--sakura);
+  border-color: var(--red);
+  color: var(--red-dark);
+}
+
+#metodo .section-intro > p:last-child {
+  max-width: none;
+}
+
+#metodo .lesson {
+  background: linear-gradient(160deg, var(--sakura), var(--white) 55%);
+  box-shadow: 0 8px 24px rgb(126 21 33 / 8%);
+}
+
+.lesson-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(82px, 13vw, 150px);
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.lesson-heading img {
+  width: 100%;
+  height: auto;
+}
+
+.lesson-heading h3 {
+  margin: 0;
+  color: var(--red-dark);
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  line-height: 1.15;
+}
+
+.lesson-particles {
+  margin: .2rem 0 .45rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 750;
+}
+
+.lesson-question {
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+#metodo .lesson .phrase {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--red);
+}
+
+#ebook {
+  background: linear-gradient(180deg, var(--cream), var(--beige));
+}
+
+#ebook h2 {
+  text-align: center;
+}
+
+.ebook-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.8rem, 2vw, 1.25rem);
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ebook-benefit {
+  --card-tint: var(--sakura);
+  padding: 1.1rem .85rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 24%, var(--card-tint), transparent 58%),
+              var(--white);
+  box-shadow: 0 7px 20px rgb(126 21 33 / 6%);
+  text-align: center;
+}
+
+.ebook-benefit:nth-child(even) {
+  --card-tint: var(--beige);
+}
+
+.ebook-benefit img {
+  width: min(100%, 138px);
+  height: auto;
+  margin: 0 auto .65rem;
+}
+
+.ebook-benefit h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.ebook-benefit h3 span {
+  display: block;
+  margin-bottom: .35rem;
+  color: var(--red-dark);
+  font: 700 clamp(2.5rem, 5vw, 3.5rem)/1 Georgia, serif;
+}
+
+#ebook .ebook-benefit p {
+  max-width: 24ch;
+  margin: .55rem auto 0;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.ebook-reading-aids {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ebook-reading-aids li {
+  padding: .3rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--red-dark);
+  font-size: .82rem;
+}
+
+@media (max-width: 860px) {
+  .ebook-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .ebook-benefits {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: hover) {
+  .ebook-reading-aids li {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .ebook-reading-aids li:hover {
+    background-color: var(--sakura);
+    border-color: var(--red);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ebook-reading-aids li {
+    transition: background-color 180ms ease, border-color 180ms ease,
+                transform 180ms ease;
+  }
+
+  .ebook-reading-aids li:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.vivian-card {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+  max-width: 980px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--cream);
+  box-shadow: 0 10px 28px rgb(126 21 33 / 8%);
+}
+
+.vivian-portrait {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(circle at center, var(--cream), var(--sakura));
+}
+
+.vivian-portrait img {
+  width: min(100%, 270px);
+  height: auto;
+  border: 5px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgb(126 21 33 / 14%);
+}
+
+.vivian-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.vivian-copy h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+}
+
+.vivian-copy h2::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 2px;
+  margin-top: .8rem;
+  background: var(--red);
+}
+
+.vivian-copy p {
+  max-width: 52ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.vivian-copy strong {
+  color: var(--red-dark);
+}
+
+@media (max-width: 620px) {
+  .vivian-card {
+    grid-template-columns: 1fr;
+  }
+
+  .vivian-portrait img {
+    width: min(100%, 190px);
+  }
+}
+
+#duvidas {
+  background: linear-gradient(135deg, var(--sakura), var(--cream));
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+  max-width: 980px;
+}
+
+#duvidas .faq-intro h2 {
+  margin-bottom: .75rem;
+  font-size: clamp(1.8rem, 3.8vw, 3rem);
+}
+
+.faq-intro img {
+  width: min(100%, 240px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.faq-list details[open] {
+  border-color: var(--red);
+}
+
+.faq-list summary:hover,
+.faq-list summary:focus-visible {
+  color: var(--red-dark);
+}
+
+@media (max-width: 680px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(70px, 24vw, 100px);
+    align-items: center;
+    gap: .75rem;
+  }
+
+  #duvidas .faq-intro h2 {
+    margin: 0;
+  }
+}
+
+.final-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  max-width: 980px;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--red-dark), #53101b);
+  color: var(--white);
+  box-shadow: 0 12px 30px rgb(83 16 27 / 18%);
+}
+
+.final-offer-product {
+  display: grid;
+  grid-template-columns: clamp(90px, 13vw, 140px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.85rem, 3vw, 1.75rem);
+}
+
+.final-offer-cover {
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 12px;
+}
+
+.final-offer-format {
+  margin: 0 0 .45rem;
+  color: var(--sakura);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+#titulo-oferta {
+  font-size: clamp(1.55rem, 3.2vw, 2.75rem);
+}
+
+.final-offer-description {
+  max-width: 36ch;
+  margin: .65rem 0 0;
+  color: var(--cream);
+  line-height: 1.5;
+}
+
+.final-offer-purchase {
+  padding-inline-start: clamp(1rem, 3vw, 2rem);
+  border-inline-start: 1px solid rgb(255 255 255 / 28%);
+  text-align: center;
+}
+
+.final-offer-price {
+  margin: 0 0 .8rem;
+  font: 700 clamp(2.5rem, 5vw, 3.5rem)/1 Georgia, serif;
+  white-space: nowrap;
+}
+
+.final-offer-price span {
+  font-size: .45em;
+}
+
+.final-offer-purchase .button {
+  width: 100%;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--red-dark);
+}
+
+.final-offer-purchase .button:hover {
+  background: var(--sakura);
+}
+
+.final-offer-purchase .button:focus-visible {
+  outline-color: var(--white);
+}
+
+.final-offer-status {
+  margin: .65rem 0 0;
+  font-size: .85rem;
+}
+
+.final-offer-status:empty {
+  margin: 0;
+}
+
+@media (max-width: 680px) {
+  .final-offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .final-offer-purchase {
+    padding: 1.2rem 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid rgb(255 255 255 / 28%);
+  }
+}
+
+.footer-inner .back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .3rem .4rem .3rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--red-dark);
+  font-size: .85rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.back-to-top span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--sakura);
+  color: var(--red-dark);
+}
+
+.footer-inner .back-to-top:hover,
+.footer-inner .back-to-top:focus-visible {
+  border-color: var(--red);
+  background: var(--sakura);
+}
+
+.back-to-top:hover span,
+.back-to-top:focus-visible span {
+  background: var(--red-dark);
+  color: var(--white);
+}
+
+.footer-inner .back-to-top {
+  min-height: 34px;
+  padding: .2rem .3rem .2rem .55rem;
+  gap: .35rem;
+  border-radius: 6px;
+  font-size: .75rem;
+}
+
+.back-to-top span {
+  width: 20px;
+  height: 20px;
+}
+
+#ebook {
+  scroll-margin-top: -15px;
+}
+
+#titulo-ebook,
+#titulo-metodo {
+  scroll-margin-top: 10px;
+}
+
+#titulo-ebook,
+#titulo-metodo,
+#titulo-vivian {
+  scroll-margin-top: 10px;
+}
+
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand .brand-symbol {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--cream);
+  transition: background-color 160ms ease;
+}
+
+.brand-symbol::before {
+  content: "";
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+.brand .brand-text {
+  display: grid;
+  gap: .15rem;
+  color: var(--ink);
+}
+
+.brand-text strong {
+  font: 700 1.45rem/1 Georgia, serif;
+}
+
+.brand .brand-text > span {
+  color: var(--red-dark);
+  font: 650 .75rem/1.1 system-ui, sans-serif;
+  letter-spacing: .04em;
+}
+
+.brand:hover .brand-symbol,
+.brand:focus-visible .brand-symbol {
+  background: var(--sakura);
+}
+
+/* Torii vermelho no cabeçalho */
+.site-header .brand .brand-symbol {
+  position: relative;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+
+/* Viga superior com as pontas curvadas */
+.brand .brand-symbol::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 3px;
+  width: 32px;
+  height: 10px;
+  border-radius: 0;
+  background: var(--red);
+  clip-path: polygon(
+    0 0, 20% 28%, 50% 40%, 80% 28%, 100% 0,
+    97% 54%, 78% 78%, 50% 88%, 22% 78%, 3% 54%
+  );
+}
+
+/* Pilares e travessa */
+.brand .brand-symbol::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 6px;
+  width: 26px;
+  height: 20px;
+  background:
+    linear-gradient(var(--red), var(--red)) 4px 0 / 4px 100% no-repeat,
+    linear-gradient(var(--red), var(--red)) 18px 0 / 4px 100% no-repeat,
+    linear-gradient(var(--red), var(--red)) left 6px / 100% 3px no-repeat;
+}
+
+.site-header .brand:hover .brand-symbol,
+.site-header .brand:focus-visible .brand-symbol {
+  background: var(--sakura);
+}
+
+#metodo .method-title {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+#metodo .method-title span {
+  color: var(--red-dark);
+}
+
+#metodo .method-title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  margin-top: .55rem;
+  background: var(--red);
+}
+
+#ebook .ebook-reading-aids {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: 1.5rem;
+}
+
+#ebook .ebook-reading-aids li {
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--red);
+  border-radius: 10px;
+  background: var(--white);
+  text-align: center;
+}
+
+.ebook-reading-aids strong {
+  display: block;
+  color: var(--red-dark);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.ebook-reading-aids span {
+  display: block;
+  margin-top: .2rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (hover: hover) {
+  #ebook .ebook-reading-aids li:hover {
+    background: var(--sakura);
+    border-color: var(--red);
+  }
+}
+
+@media (max-width: 480px) {
+  #ebook .ebook-reading-aids {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+}
+
+#titulo-vivian {
+  scroll-margin-top: 40px;
+}
+
+.reading-art {
+  width: min(100%, 112px);
+  aspect-ratio: 1;
+  margin: 0 auto .5rem;
+  background-image: url("imagens/recursos-leitura.png");
+  background-repeat: no-repeat;
+  background-size: 300% auto;
+}
+
+.reading-art--furigana { background-position: left center; }
+.reading-art--romaji { background-position: center; }
+.reading-art--traducao { background-position: right center; }
+
+@media (hover: hover) {
+  #ebook .ebook-benefit {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  #ebook .ebook-benefit:hover {
+    --card-tint: var(--sakura);
+    background-color: var(--sakura);
+    border-color: var(--red);
+  }
+}
+
+#titulo-ebook{
+  scroll-margin-top: 5px;
+}
+
+#duvidas .faq-layout {
+  display: block;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+#duvidas .faq-intro {
+  display: block;
+  text-align: center;
+}
+
+#duvidas .faq-intro h2 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+}
+
+#duvidas .faq-list details:last-child {
+  margin-bottom: 0;
+}
+
+.vivian-school-photo {
+  width: min(100%, 185px);
+  margin: 0 auto 1.75rem;
+  padding: 7px 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: 0 5px 16px rgb(126 21 33 / 12%);
+}
+
+.vivian-school-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.vivian-school-photo figcaption {
+  margin-top: .5rem;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+@media (min-width: 801px) {
+  .vivian-card {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, .65fr);
+  }
+
+  .vivian-school-photo {
+    align-self: center;
+    justify-self: center;
+    width: calc(100% - 2rem);
+    max-width: 185px;
+    margin: 0;
+    transform: rotate(4deg);
+  }
+}
+
+@media (min-width: 621px) and (max-width: 800px) {
+  .vivian-portrait {
+    grid-row: span 2;
+  }
+
+  .vivian-school-photo {
+    grid-column: 2;
+  }
+}
+
+.vivian-card {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  grid-template-areas:
+    "retrato texto"
+    "retrato escola";
+}
+
+.vivian-portrait {
+  grid-area: retrato;
+}
+
+.vivian-copy {
+  grid-area: texto;
+  padding-bottom: 1.25rem;
+}
+
+.vivian-school-photo {
+  grid-area: escola;
+  justify-self: center;
+  width: min(calc(100% - 3rem), 460px);
+  max-width: none;
+  margin: .25rem 0 2rem;
+  transform: rotate(-3deg);
+}
+
+.vivian-school-photo img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .vivian-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "retrato"
+      "texto"
+      "escola";
+  }
+
+  .vivian-school-photo {
+    transform: rotate(-2deg);
+  }
+}
